@@ -2,7 +2,8 @@
 // so it can be tested on its own (see workspace/test-logic.mjs).
 
 // ---------- Settings: change a number here and it changes everywhere ----------
-export const BREAK_MINUTES = 15; // length of the break button's break
+export const BREAK_MINUTES = 15; // length of the break button's break (the default)
+export const BREAK_LENGTH_CHOICES_MINUTES = [5, 10, 15, 20, 30]; // what the Settings dropdown offers
 export const POMODORO_WORK_MINUTES = 25;
 export const POMODORO_SHORT_BREAK_MINUTES = 5;
 export const POMODORO_LONG_BREAK_MINUTES = 15;
@@ -205,9 +206,16 @@ export function advance(session, now) {
   return { session: s, events };
 }
 
+// A break length from the Settings dropdown, or null if it isn't one of the choices.
+export function parseBreakMinutes(value) {
+  const n = Number(value);
+  return BREAK_LENGTH_CHOICES_MINUTES.includes(n) ? n : null;
+}
+
 // The break button (fixed and stopwatch only).
-export function startBreak(session, now) {
+export function startBreak(session, now, breakMinutes = BREAK_MINUTES) {
   if (!session) throw new Error('Study mode is not on.');
+  if (parseBreakMinutes(breakMinutes) === null) throw new Error('Pick a break length from the list.');
   if (session.mode === 'pomodoro') throw new Error('Pomodoro has its own breaks.');
   if (session.phase === 'break') throw new Error('You are already on a break.');
   const studyMs = Math.max(0, now - session.phaseStartedAt);
@@ -216,7 +224,7 @@ export function startBreak(session, now) {
     phase: 'break',
     breakKind: 'manual',
     phaseStartedAt: now,
-    phaseEndsAt: now + BREAK_MINUTES * MINUTE,
+    phaseEndsAt: now + breakMinutes * MINUTE,
   };
   if (session.mode === 'fixed') next.studyRemainingMs = Math.max(0, session.phaseEndsAt - now); // timer pauses
   else next.studyElapsedMs = session.studyElapsedMs + studyMs;

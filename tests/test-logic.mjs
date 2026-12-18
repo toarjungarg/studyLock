@@ -118,6 +118,16 @@ test('a break that runs its full 15 minutes ends by itself', () => {
   assert.equal(a.session.phase, 'study');
   assert.equal(a.session.phaseEndsAt, T0 + 5 * MIN + L.BREAK_MINUTES * MIN + 40 * MIN);
 });
+test('break length follows the setting and only allows the dropdown choices', () => {
+  const { session } = L.startSession('fixed', { minutes: 45 }, T0);
+  const b = L.startBreak(session, T0 + MIN, 30);
+  assert.equal(b.session.phaseEndsAt, T0 + MIN + 30 * MIN);
+  assert.throws(() => L.startBreak(session, T0 + MIN, 17));
+  assert.equal(L.parseBreakMinutes('10'), 10);
+  assert.equal(L.parseBreakMinutes(7), null);
+  assert.equal(L.parseBreakMinutes('abc'), null);
+  assert.ok(L.BREAK_LENGTH_CHOICES_MINUTES.includes(L.BREAK_MINUTES), 'the default is one of the choices');
+});
 test('cannot start a second break or end a break that is not running', () => {
   let { session } = L.startSession('fixed', { minutes: 45 }, T0);
   assert.throws(() => L.endBreak(session, T0 + MIN));

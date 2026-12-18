@@ -96,7 +96,8 @@ function render() {
     el('modeLine').textContent = modeName(session.mode);
     const big = d.mode === 'stopwatch' && !d.onBreak ? d.elapsedMs : d.remainingMs;
     el('bigTimer').textContent = formatClock(big);
-    el('breakBtn').textContent = 'Take a ' + BREAK_MINUTES + ' min break';
+    const breakLength = latest.settings ? latest.settings.breakMinutes : BREAK_MINUTES;
+    el('breakBtn').textContent = 'Take a ' + breakLength + ' min break';
     el('breakBtn').hidden = d.onBreak || d.mode === 'pomodoro';
     el('endBreakBtn').hidden = !d.onBreak;
     el('endBreakBtn').textContent = d.mode === 'pomodoro' ? 'Skip break' : 'End break early';

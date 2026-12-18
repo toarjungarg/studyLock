@@ -92,6 +92,14 @@ await test('idle: no session, no rules, 32 built-in sites', async () => {
   assert.equal(badge.text, '');
 });
 
+await test('break length setting: default 15, changeable when idle, saved', async () => {
+  assert.equal((await send({ type: 'status' })).settings.breakMinutes, 15);
+  assert.equal((await send({ type: 'setBreakMinutes', minutes: 7 })).ok, false); // not in the list
+  const r = await send({ type: 'setBreakMinutes', minutes: 10 });
+  assert.equal(r.ok, true);
+  assert.equal(r.settings.breakMinutes, 10);
+});
+
 await test('start a 45 min session: rules on, badge ON, alarm set, open tab moved', async () => {
   tabs = [
     { id: 1, url: 'https://www.instagram.com/reels/' },
@@ -122,10 +130,16 @@ await test('cannot start a second session', async () => {
   assert.equal(r.ok, false);
 });
 
+await test('break length cannot change during a session', async () => {
+  const r = await send({ type: 'setBreakMinutes', minutes: 30 });
+  assert.equal(r.ok, false);
+});
+
 await test('break: rules off, badge BRK; break end: rules back on', async () => {
   let r = await send({ type: 'startBreak' });
   assert.equal(r.ok, true);
   assert.equal(r.session.phase, 'break');
+  assert.equal(r.session.phaseEndsAt - r.session.phaseStartedAt, 10 * MIN); // the chosen length
   assert.equal(rules.length, 0);
   assert.equal(badge.text, 'BRK');
   clockOffset += 4 * MIN;

@@ -1,5 +1,5 @@
 // options.js: the settings page (add and remove your own sites, see the daily history).
-import { formatMinutes, shouldBlock } from './logic.js';
+import { BREAK_LENGTH_CHOICES_MINUTES, BREAK_MINUTES, formatMinutes, shouldBlock } from './logic.js';
 import { call, modeName } from './shared-ui.js';
 
 const HISTORY_DAYS_SHOWN = 60; // how many days the history table lists
@@ -35,6 +35,16 @@ function render() {
     list.appendChild(li);
   }
   el('userEmpty').hidden = latest.userSites.length > 0;
+
+  // break length: a dropdown, locked while study mode is on
+  const select = el('breakLength');
+  if (!select.options.length) {
+    for (const minutes of BREAK_LENGTH_CHOICES_MINUTES) {
+      select.add(new Option(minutes + ' minutes', String(minutes)));
+    }
+  }
+  select.value = String(latest.settings ? latest.settings.breakMinutes : BREAK_MINUTES);
+  select.disabled = locked;
 
   // built-in sites
   el('builtinCount').textContent = '(' + latest.builtin.length + ')';
@@ -81,6 +91,16 @@ async function addSite() {
   const ok = await act('addSite', { text: input.value });
   if (ok) input.value = '';
 }
+
+el('breakLength').addEventListener('change', async () => {
+  el('breakError').textContent = '';
+  try {
+    latest = await call('setBreakMinutes', { minutes: el('breakLength').value });
+  } catch (e) {
+    el('breakError').textContent = e.message;
+  }
+  render();
+});
 
 el('addBtn').addEventListener('click', addSite);
 el('siteInput').addEventListener('keydown', (e) => {

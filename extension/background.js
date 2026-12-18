@@ -6,6 +6,7 @@
 //   session     the running study mode session, or null
 //   userSites   sites Arjun added in Settings
 //   history     per day: sessions, study time, breaks, break time
+//   settings    { breakMinutes }: chosen on the Settings page
 //   blockingOn  whether blocking rules are currently switched on
 
 import * as L from './logic.js';
@@ -25,7 +26,13 @@ function serial(job) {
 
 // ---------- Reading and saving ----------
 async function readStore() {
-  return chrome.storage.local.get({ session: null, userSites: [], history: {}, blockingOn: false });
+  return chrome.storage.local.get({
+    session: null,
+    userSites: [],
+    history: {},
+    settings: { breakMinutes: L.BREAK_MINUTES },
+    blockingOn: false,
+  });
 }
 
 async function loadBuiltin() {
@@ -39,7 +46,7 @@ async function load(now) {
   const store = await readStore();
   const adv = L.advance(store.session, now);
   const history = adv.events.length ? L.applyEvents(store.history, adv.events) : store.history;
-  return { userSites: store.userSites, blockingOn: store.blockingOn, session: adv.session, history };
+  return { userSites: store.userSites, settings: store.settings, session: adv.session, history };
 }
 
 // Saves the new state, then makes Chrome match it (rules, alarm, badge).
@@ -116,7 +123,14 @@ async function ensureHeartbeat() {
 async function status() {
   const s = await load(Date.now());
   await commit(s.session, s.history, s.userSites);
-  return { now: Date.now(), session: s.session, history: s.history, userSites: s.userSites, builtin: await loadBuiltin() };
+  return {
+    now: Date.now(),
+    session: s.session,
+    history: s.history,
+    userSites: s.userSites,
+    settings: s.settings,
+    builtin: await loadBuiltin(),
+  };
 }
 
 async function startSession({ mode, minutes }) {
@@ -130,7 +144,7 @@ async function startSession({ mode, minutes }) {
 async function startBreak() {
   const now = Date.now();
   const s = await load(now);
-  const r = L.startBreak(s.session, now);
+  const r = L.startBreak(s.session, now, s.settings.breakMinutes);
   await commit(r.session, L.applyEvents(s.history, r.events), s.userSites);
 }
 
@@ -169,7 +183,17 @@ async function removeSite({ entry }) {
   await commit(s.session, s.history, s.userSites.filter((e) => e !== entry));
 }
 
-const HANDLERS = { status, startSession, startBreak, endBreak, endSession, addSite, removeSite };
+// The break length is chosen in Settings, and can't change while study mode is on
+// (otherwise a break could be stretched mid-session).
+async function setBreakMinutes({ minutes }) {
+  const s = await load(Date.now());
+  if (s.session) throw new Error('The break length can only change while study mode is off.');
+  const chosen = L.parseBreakMinutes(minutes);
+  if (chosen === null) throw new Error('Pick a break length from the list.');
+  await chrome.storage.local.set({ settings: { ...s.settings, breakMinutes: chosen } });
+}
+
+const HANDLERS = { status, startSession, startBreak, endBreak, endSession, addSite, removeSite, setBreakMinutes };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   const handler = msg && HANDLERS[msg.type];
