@@ -1,0 +1,34 @@
+# Built-in sites: copied from blocklist.txt, with the NYT line widened to all of /games.
+# One site per line. A site alone blocks it and its subdomains; site/path blocks only that path.
+netflix.com
+instagram.com
+snapchat.com
+tiktok.com
+nytimes.com/games
+facebook.com
+x.com
+twitter.com
+twitch.tv
+hulu.com
+disneyplus.com
+max.com
+primevideo.com
+crunchyroll.com
+9gag.com
+pinterest.com
+tumblr.com
+roblox.com
+krillion.io
+poople.io
+murdle.com
+coolmathgames.com
+agar.io
+1v1.lol
+slither.io
+shellshockers.io
+diep.io
+chess.com
+lichess.org
+chess24.com
+chesskid.com
+chesstempo.com
