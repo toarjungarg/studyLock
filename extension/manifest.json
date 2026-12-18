@@ -9,9 +9,13 @@
     "service_worker": "background.js",
     "type": "module"
   },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_title": "Study Mode",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon128.png"
   },
   "options_ui": {
     "page": "options.html",
