@@ -1,0 +1,139 @@
+/* styles.css: shared by the popup, the settings page and the blocked page. */
+
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1d2330;
+  --muted: #5d6678;
+  --line: #dfe3ea;
+  --accent: #2f5bea;
+  --accent-text: #ffffff;
+  --danger: #b3261e;
+  --ok: #1b7f45;
+  --warn: #8a5f00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171f;
+    --card: #1d222d;
+    --text: #e9ecf3;
+    --muted: #9aa3b5;
+    --line: #2c3342;
+    --accent: #6c8cff;
+    --accent-text: #0e1220;
+    --danger: #ff8a80;
+    --ok: #5ad08a;
+    --warn: #f0b84a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); min-height: 1.4em; margin: 6px 0; }
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+input[type="text"], input[type="number"] {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  width: 100%;
+}
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+
+/* ----- popup ----- */
+body.popup { width: 320px; padding: 14px; }
+.big-timer { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+.status-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--line); }
+.status-pill.on { color: var(--ok); border-color: var(--ok); }
+.status-pill.brk { color: var(--warn); border-color: var(--warn); }
+.modes { display: flex; gap: 6px; margin: 8px 0; }
+.modes button { flex: 1; padding: 6px 4px; }
+.modes button.selected { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.presets button { padding: 6px 10px; }
+.presets button.selected { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.today { font-size: 13px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+a.link, button.link { color: var(--accent); cursor: pointer; text-decoration: underline; background: none; border: none; padding: 0; font: inherit; }
+
+/* ----- settings page ----- */
+body.options { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+ul.sites { list-style: none; margin: 8px 0 0; padding: 0; }
+ul.sites li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+ul.sites.compact { columns: 2; column-gap: 24px; }
+ul.sites.compact li { break-inside: avoid; border-bottom: none; padding: 2px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+/* ----- blocked page ----- */
+body.blocked {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #0f1320;
+  color: #eef1f8;
+  overflow: hidden;
+  --muted: #a8b1c6;
+  --line: #3a4258;
+  --card: rgba(20, 24, 38, 0.82);
+  --text: #eef1f8;
+  --accent: #6c8cff;
+  --accent-text: #0e1220;
+  --danger: #ff8a80;
+}
+
+/* The "blurred site": soft colour blobs and fake page blocks, blurred. */
+.blur-bg { position: fixed; inset: -60px; filter: blur(28px); opacity: 0.85; }
+.blur-bg .blob { position: absolute; border-radius: 50%; }
+.blur-bg .b1 { width: 46vw; height: 46vw; left: -6vw; top: -10vw; background: #e1306c; }
+.blur-bg .b2 { width: 40vw; height: 40vw; right: -4vw; top: 8vw; background: #5b51d8; }
+.blur-bg .b3 { width: 36vw; height: 36vw; left: 28vw; bottom: -14vw; background: #fcaf45; }
+.blur-bg .bar { position: absolute; left: 12vw; right: 12vw; height: 7vh; border-radius: 10px; background: rgba(255, 255, 255, 0.55); }
+.blur-bg .bar.r1 { top: 14vh; }
+.blur-bg .bar.r2 { top: 28vh; right: 30vw; }
+.blur-bg .bar.r3 { top: 62vh; right: 22vw; }
+.blur-bg .bar.r4 { top: 76vh; right: 40vw; }
+
+.panel {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  backdrop-filter: blur(6px);
+}
+.panel .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.panel h1 { font-size: 30px; word-break: break-all; }
+.panel .timer { font-size: 18px; font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.panel blockquote { margin: 8px 0 10px; padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(255, 255, 255, 0.06); border-radius: 6px; user-select: none; }

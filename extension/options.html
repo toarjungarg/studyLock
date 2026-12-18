@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>studyLock settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+  <h1>studyLock settings</h1>
+  <p class="muted" id="sessionLine"></p>
+
+  <div class="card">
+    <h2>My sites</h2>
+    <p class="muted">Sites you add are blocked in study mode along with the built-in list. You can remove your own sites, but not while study mode is on. Built-in sites can never be removed.</p>
+    <div class="row">
+      <input id="siteInput" type="text" placeholder="example.com or example.com/path" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 220px;">
+      <button id="addBtn" type="button">Add site</button>
+    </div>
+    <p class="error" id="siteError" role="alert"></p>
+    <ul class="sites" id="userSites"></ul>
+    <p class="muted" id="userEmpty">You have not added any sites yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Daily history</h2>
+    <p class="muted">How much you studied and how many breaks you took each day.</p>
+    <table>
+      <thead>
+        <tr><th>Day</th><th>Sessions</th><th>Studied</th><th>Breaks</th><th>Break time</th></tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <p class="muted" id="historyEmpty">No study sessions yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Incognito windows</h2>
+    <p>Chrome does not run extensions in Incognito windows unless you allow it. To block sites there too: open <strong>chrome://extensions</strong>, click <strong>Details</strong> on studyLock, and turn on <strong>Allow in Incognito</strong>. Without that, an Incognito window is a way around study mode.</p>
+  </div>
+
+  <div class="card">
+    <h2>Built-in sites <span class="muted" id="builtinCount"></span></h2>
+    <ul class="sites compact" id="builtinSites"></ul>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

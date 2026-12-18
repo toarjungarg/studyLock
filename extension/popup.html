@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>studyLock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+    <h1>studyLock</h1>
+    <span id="pill" class="status-pill">Off</span>
+  </div>
+
+  <!-- Shown when study mode is off -->
+  <section id="idleView">
+    <div class="modes" id="modes"></div>
+    <p class="muted" id="modeHelp"></p>
+    <div id="fixedControls">
+      <div class="presets" id="presets"></div>
+      <div class="row">
+        <label for="customMinutes" class="muted">Or type minutes:</label>
+        <input id="customMinutes" type="number" min="1" max="600" step="1" style="width: 90px;">
+      </div>
+    </div>
+    <div class="row" style="margin-top: 12px;">
+      <button id="startBtn" type="button">Start study mode</button>
+    </div>
+  </section>
+
+  <!-- Shown while study mode is on -->
+  <section id="activeView" hidden>
+    <p class="muted" id="modeLine"></p>
+    <div class="big-timer" id="bigTimer">00:00</div>
+    <div class="row" style="margin-top: 10px;">
+      <button id="breakBtn" type="button" class="secondary"></button>
+      <button id="endBreakBtn" type="button" class="secondary">End break early</button>
+      <button id="endModeBtn" type="button" class="danger">End study mode</button>
+    </div>
+  </section>
+
+  <p class="error" id="error" role="alert"></p>
+  <div class="today" id="today"></div>
+  <p style="margin: 10px 0 0;"><button type="button" class="link" id="settingsLink">Settings and history</button></p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

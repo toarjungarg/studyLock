@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study mode is on</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="blocked">
+  <!-- A pretend page, blurred: the real site is stopped before it loads. -->
+  <div class="blur-bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="bar r1"></div>
+    <div class="bar r2"></div>
+    <div class="bar r3"></div>
+    <div class="bar r4"></div>
+  </div>
+
+  <main class="panel">
+    <p class="eyebrow" id="eyebrow">Study mode is on</p>
+    <h1 id="siteName">studyLock</h1>
+    <p class="timer" id="timer"></p>
+    <p id="message" class="muted"></p>
+
+    <section id="exitBox">
+      <p>To end study mode early, type this sentence:</p>
+      <blockquote id="phrase"></blockquote>
+      <input id="typed" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Type the sentence to end study mode">
+      <p id="error" class="error" role="alert"></p>
+      <div class="row">
+        <button id="endBtn" type="button">End study mode</button>
+        <button id="backBtn" type="button" class="secondary">Back to studying</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>
