@@ -7,13 +7,10 @@ import {
   POMODORO_LONG_BREAK_MINUTES,
   POMODOROS_BEFORE_LONG_BREAK,
   describeSession,
-  localDayKey,
-  emptyDay,
   formatClock,
-  formatMinutes,
   parseMinutes,
 } from './logic.js';
-import { call, timerText, modeName } from './shared-ui.js';
+import { call, modeName } from './shared-ui.js';
 
 const REFRESH_SECONDS = 3; // how often to ask the extension for the real state
 const DEFAULT_PRESET_INDEX = 1; // which preset is selected at first (the 45 minute one)
@@ -23,9 +20,10 @@ let latest = null; // last answer from background.js
 let chosenMode = 'fixed';
 let chosenMinutes = FIXED_PRESET_MINUTES[DEFAULT_PRESET_INDEX];
 
+// Shown as a tooltip when you hover a mode, so the popup itself stays clean.
 const MODE_HELP = {
   fixed: 'Pick how long to study. Sites stay blocked until the time is up.',
-  stopwatch: 'Counts up until you end it. Sites stay blocked the whole time.',
+  stopwatch: 'Counts up until you end it.',
   pomodoro:
     POMODORO_WORK_MINUTES + ' min of study, then a ' + POMODORO_SHORT_BREAK_MINUTES + ' min break. After every ' +
     POMODOROS_BEFORE_LONG_BREAK + ' rounds the break is ' + POMODORO_LONG_BREAK_MINUTES + ' min.',
@@ -53,14 +51,14 @@ function buildIdleControls() {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = modeName(mode);
-    b.className = 'secondary' + (mode === chosenMode ? ' selected' : '');
+    b.title = MODE_HELP[mode];
+    b.className = mode === chosenMode ? 'selected' : '';
     b.addEventListener('click', () => {
       chosenMode = mode;
       buildIdleControls();
     });
     modes.appendChild(b);
   }
-  el('modeHelp').textContent = MODE_HELP[chosenMode];
   el('fixedControls').hidden = chosenMode !== 'fixed';
 
   const presets = el('presets');
@@ -68,8 +66,9 @@ function buildIdleControls() {
   for (const minutes of FIXED_PRESET_MINUTES) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = minutes + ' min';
-    b.className = 'secondary' + (minutes === chosenMinutes && !el('customMinutes').value ? ' selected' : '');
+    b.textContent = String(minutes);
+    b.title = minutes + ' minutes';
+    b.className = minutes === chosenMinutes && !el('customMinutes').value ? 'selected' : '';
     b.addEventListener('click', () => {
       chosenMinutes = minutes;
       el('customMinutes').value = '';
@@ -93,25 +92,16 @@ function render() {
   pill.textContent = session ? (d.onBreak ? 'On a break' : 'On') : 'Off';
 
   if (session) {
-    el('modeLine').textContent = modeName(session.mode);
     const big = d.mode === 'stopwatch' && !d.onBreak ? d.elapsedMs : d.remainingMs;
     el('bigTimer').textContent = formatClock(big);
+    if (d.onBreak) el('modeLine').textContent = d.mode === 'pomodoro' ? 'Pomodoro break' : 'Study timer paused';
+    else el('modeLine').textContent = d.mode === 'pomodoro' ? 'Round ' + d.round : 'Studying';
     const breakLength = latest.settings ? latest.settings.breakMinutes : BREAK_MINUTES;
     el('breakBtn').textContent = 'Take a ' + breakLength + ' min break';
     el('breakBtn').hidden = d.onBreak || d.mode === 'pomodoro';
     el('endBreakBtn').hidden = !d.onBreak;
     el('endBreakBtn').textContent = d.mode === 'pomodoro' ? 'Skip break' : 'End break early';
-    // While studying, show the mode name. On a break, show the break line
-    // (it also says where the study timer is paused).
-    el('modeLine').textContent = d.onBreak ? timerText(session, now) : modeName(session.mode);
   }
-
-  const today = (latest.history && latest.history[localDayKey(now)]) || emptyDay();
-  el('today').textContent =
-    'Today: ' + today.sessions + (today.sessions === 1 ? ' session' : ' sessions') +
-    ', studied ' + formatMinutes(today.studyMs) +
-    ', ' + today.breaks + (today.breaks === 1 ? ' break' : ' breaks') +
-    ' (' + formatMinutes(today.breakMs) + ')';
 
   // A countdown that just ran out: ask for the new state.
   if (session && session.phaseEndsAt !== null && session.phaseEndsAt - now <= 0) refresh();
