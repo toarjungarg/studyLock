@@ -1,4 +1,4 @@
-// logic.js: all the rules and maths for studyLock, with no Chrome code in it,
+// logic.js: all the rules and maths for Study Mode, with no Chrome code in it,
 // so it can be tested on its own (see workspace/test-logic.mjs).
 
 // ---------- Settings: change a number here and it changes everywhere ----------
@@ -10,7 +10,6 @@ export const POMODORO_LONG_BREAK_MINUTES = 15;
 export const POMODOROS_BEFORE_LONG_BREAK = 4; // a long break after this many work rounds
 export const FIXED_PRESET_MINUTES = [25, 45, 60, 90]; // quick buttons for a fixed-length session
 export const MAX_CUSTOM_MINUTES = 600; // the longest custom session (10 hours)
-export const TYPED_PHRASE = "I am done studying, I know I'm about to play a game.";
 
 const MINUTE = 60 * 1000;
 
@@ -104,15 +103,6 @@ export function canRemoveSite(entry, builtin, user, session) {
   if (!user.includes(entry)) return { ok: false, reason: 'That site is not in your list.' };
   if (session) return { ok: false, reason: 'Nothing can be removed while study mode is on.' };
   return { ok: true };
-}
-
-// ---------- The typed phrase ----------
-// Capitals and extra spaces don't matter. Punctuation must match.
-export function normalizePhrase(s) {
-  return String(s).toLowerCase().replace(/\s+/g, ' ').trim();
-}
-export function phraseMatches(typed) {
-  return normalizePhrase(typed) === normalizePhrase(TYPED_PHRASE);
 }
 
 // ---------- Sessions ----------

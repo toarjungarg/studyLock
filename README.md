@@ -1,6 +1,6 @@
-# studyLock
+# Study Mode
 
-A Chrome extension that blocks social media, streaming and game sites while you study. Start study mode, and those sites are replaced by a blurred page until the session ends. If you really want out early, you have to type a sentence first.
+A Chrome extension that blocks social media, streaming and game sites while you study. Start Study Mode, and those sites are replaced by a blurred page that says Study Mode is on, until the session ends.
 
 ## What it does
 
@@ -8,7 +8,8 @@ A Chrome extension that blocks social media, streaming and game sites while you 
 - **A built-in block list.** 32 sites: social media, streaming, game sites and chess sites. It lives in `extension/builtin-sites.txt`. YouTube is not on it, since it is often used for studying.
 - **Your own sites.** Add any site in Settings. A plain address like `example.com` blocks the site and its subdomains. An address with a path, like `nytimes.com/games`, blocks only that part of the site.
 - **Rules about removing sites.** Built-in sites can never be removed. Sites you added can be removed, but never while study mode is on.
-- **Ending early takes effort.** The blocked page is blurred, and study mode only ends once you type the sentence correctly. Capitals and extra spaces do not matter, punctuation does, and pasting is turned off.
+- **A blurred blocked page.** A blocked site is stopped before it loads and replaced by a blurred page with the site name and the time left.
+- **Turn it off whenever you want.** The popup has a Turn off Study Mode button. There is nothing to type and nothing to wait for.
 - **Breaks.** A break button gives you a break of 5, 10, 15, 20 or 30 minutes (your choice in Settings, 15 by default). The study timer pauses during a break. You can end a break early.
 - **Daily history.** The Settings page shows, for each day, how many sessions you did, how long you studied, how many breaks you took and the real minutes those breaks lasted.
 
@@ -18,15 +19,15 @@ A Chrome extension that blocks social media, streaming and game sites while you 
 2. Open `chrome://extensions` in Chrome.
 3. Turn on Developer mode (top right).
 4. Click Load unpacked and choose the `extension` folder.
-5. To block sites in Incognito windows too, click Details on studyLock and turn on Allow in Incognito. Chrome only runs extensions there if you allow it.
+5. To block sites in Incognito windows too, click Details on Study Mode and turn on Allow in Incognito. Chrome only runs extensions there if you allow it.
 
 ## Use it
 
-Click the studyLock icon, pick a mode and press Start. The icon shows ON while sites are blocked and BRK on a break. Open Settings from the popup to add sites, change the break length or see your history.
+Click the Study Mode icon, pick a mode and press Start. The icon shows ON while sites are blocked and BRK on a break. Open Settings from the popup to add sites, change the break length or see your history.
 
 ## Things it cannot do
 
-Chrome lets anyone turn off or remove an extension in two clicks, and an extension cannot prevent that. The typed sentence only slows down impulse clicks, it is not a lock. Only the main page of a site is blocked, not content that other sites embed from it.
+Study Mode is not a hard lock. You can turn it off from the popup at any time, and Chrome lets anyone disable or remove an extension in two clicks. It works as a reminder and a barrier against impulse clicks, so it only helps if you want it to. Only the main page of a site is blocked, not content that other sites embed from it.
 
 ## How it works
 

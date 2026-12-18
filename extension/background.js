@@ -155,9 +155,8 @@ async function endBreak() {
   await commit(r.session, L.applyEvents(s.history, r.events), s.userSites);
 }
 
-// Ending study mode needs the typed sentence. It is checked here, not only on the page.
-async function endSession({ typed }) {
-  if (!L.phraseMatches(typed)) throw new Error('That does not match the sentence yet.');
+// Turning study mode off: one press, no questions asked.
+async function endSession() {
   const now = Date.now();
   const s = await load(now);
   if (!s.session) return; // already over

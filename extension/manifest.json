@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "studyLock",
+  "name": "Study Mode",
   "version": "0.1.0",
   "description": "Study mode: blocks social media, streaming and game sites until your session ends.",
   "permissions": ["storage", "alarms", "declarativeNetRequest"],
@@ -10,7 +10,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "studyLock",
+    "default_title": "Study Mode",
     "default_popup": "popup.html"
   },
   "options_ui": {

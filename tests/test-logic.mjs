@@ -73,13 +73,6 @@ test('canRemoveSite follows Arjun\'s rules', () => {
   assert.equal(L.canRemoveSite('other.com', builtin, user, null).ok, false);
 });
 
-// ---- phrase ----
-test('phrase ignores capitals and extra spaces, not punctuation', () => {
-  assert.ok(L.phraseMatches("i AM done studying,   I know I'm about to play a game."));
-  assert.ok(!L.phraseMatches("I am done studying I know I'm about to play a game"));
-  assert.ok(!L.phraseMatches(''));
-});
-
 // ---- fixed session ----
 test('fixed session ends by itself and records study time', () => {
   const { session } = L.startSession('fixed', { minutes: 45 }, T0);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Study mode is on</title>
+  <title>Study Mode is on</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="blocked">
@@ -19,22 +19,13 @@
   </div>
 
   <main class="panel">
-    <p class="eyebrow" id="eyebrow">Study mode is on</p>
-    <h1 id="siteName">studyLock</h1>
+    <p class="eyebrow" id="eyebrow">Study Mode is on</p>
+    <h1 id="siteName">Study Mode</h1>
     <p class="timer" id="timer"></p>
     <p id="message" class="muted"></p>
-
-    <section id="exitBox">
-      <p>To end study mode early, type this sentence:</p>
-      <blockquote id="phrase"></blockquote>
-      <input id="typed" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-             aria-label="Type the sentence to end study mode">
-      <p id="error" class="error" role="alert"></p>
-      <div class="row">
-        <button id="endBtn" type="button">End study mode</button>
-        <button id="backBtn" type="button" class="secondary">Back to studying</button>
-      </div>
-    </section>
+    <div class="row">
+      <button id="backBtn" type="button" class="secondary">Close this tab</button>
+    </div>
   </main>
 
   <script type="module" src="blocked.js"></script>

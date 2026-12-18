@@ -90,7 +90,7 @@ function render() {
 
   const pill = el('pill');
   pill.className = 'status-pill' + (session ? (d.onBreak ? ' brk' : ' on') : '');
-  pill.textContent = session ? (d.onBreak ? 'On a break' : 'Study mode on') : 'Off';
+  pill.textContent = session ? (d.onBreak ? 'On a break' : 'On') : 'Off';
 
   if (session) {
     el('modeLine').textContent = modeName(session.mode);
@@ -142,11 +142,8 @@ el('startBtn').addEventListener('click', () => {
 el('customMinutes').addEventListener('input', buildIdleControls);
 el('breakBtn').addEventListener('click', () => act('startBreak'));
 el('endBreakBtn').addEventListener('click', () => act('endBreak'));
-el('endModeBtn').addEventListener('click', () => {
-  // Ending study mode needs the typed sentence, which lives on the blocked page.
-  chrome.tabs.create({ url: chrome.runtime.getURL('blocked.html') });
-  window.close();
-});
+// Turning study mode off is one press, no questions asked.
+el('endModeBtn').addEventListener('click', () => act('endSession'));
 el('settingsLink').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
 buildIdleControls();

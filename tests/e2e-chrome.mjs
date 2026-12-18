@@ -13,7 +13,6 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 const EXT = fileURLToPath(new URL('../extension', import.meta.url));
 const PROFILE = fileURLToPath(new URL('./.chrome-profile', import.meta.url));
 const PORT = 9333;
-const PHRASE = "I am done studying, I know I'm about to play a game.";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 fs.rmSync(PROFILE, { recursive: true, force: true });
@@ -171,27 +170,18 @@ try {
 
   // ---------- the blocked page itself ----------
   await go(site, 'http://blocktest.localhost:1/');
-  await test('blocked page shows the site name, a timer and the sentence', async () => {
+  await test('blocked page says Study Mode is on, with the site name and a timer, and nothing to type', async () => {
+    assert.equal(await ev(site, "document.getElementById('eyebrow').textContent"), 'Study Mode is on');
     assert.equal(await ev(site, "document.getElementById('siteName').textContent"), 'blocktest.localhost');
     assert.match(await ev(site, "document.getElementById('timer').textContent"), /^Study time left: \d\d:\d\d/);
-    assert.equal(await ev(site, "document.getElementById('phrase').textContent"), PHRASE);
+    assert.equal(await ev(site, "document.querySelectorAll('input').length"), 0);
   });
   await test('blocked page is blurred (background has a blur filter)', async () => {
     const f = await ev(site, "getComputedStyle(document.querySelector('.blur-bg')).filter");
     assert.match(f, /blur/);
   });
-  await test('wrong sentence: error shown, study mode stays on', async () => {
-    await ev(site, "(() => { const i = document.getElementById('typed'); i.value = 'I give up'; document.getElementById('endBtn').click(); })()");
-    await sleep(500);
-    assert.ok((await ev(site, "document.getElementById('error').textContent")).length > 0);
+  await test('the close button on the blocked page does not end study mode', async () => {
     assert.ok((await msg({ type: 'status' })).session);
-  });
-  await test('pasting into the sentence box is blocked', async () => {
-    const blocked = await ev(
-      site,
-      "(() => { const e = new Event('paste', {cancelable: true}); document.getElementById('typed').dispatchEvent(e); return e.defaultPrevented; })()"
-    );
-    assert.equal(blocked, true);
   });
 
   // ---------- breaks ----------
@@ -231,7 +221,7 @@ try {
       p,
       "({pill: document.getElementById('pill').textContent, timer: document.getElementById('bigTimer').textContent, breakShown: !document.getElementById('breakBtn').hidden, breakLabel: document.getElementById('breakBtn').textContent, idleHidden: document.getElementById('idleView').hidden})"
     );
-    assert.equal(info.pill, 'Study mode on');
+    assert.equal(info.pill, 'On');
     assert.match(info.timer, /^\d\d:\d\d/);
     assert.equal(info.breakShown, true);
     assert.equal(info.breakLabel, 'Take a 10 min break'); // follows the Settings choice
@@ -239,13 +229,15 @@ try {
     await send('Target.closeTarget', { targetId: p.targetId });
   });
 
-  // ---------- ending with the right sentence ----------
-  await test('right sentence on the blocked page ends study mode', async () => {
-    await ev(
-      site,
-      '(() => { const i = document.getElementById("typed"); i.value = ' + JSON.stringify(PHRASE) + '; document.getElementById("endBtn").click(); })()'
-    );
+  // ---------- turning it off ----------
+  await test('the popup\'s Turn off Study Mode button ends it in one press', async () => {
+    const p = await openTab(base + 'popup.html');
+    await sleep(600);
+    assert.equal(await ev(p, "document.getElementById('endModeBtn').textContent"), 'Turn off Study Mode');
+    await ev(p, "document.getElementById('endModeBtn').click()");
     await sleep(1200);
+    assert.equal(await ev(p, "document.getElementById('pill').textContent"), 'Off');
+    await send('Target.closeTarget', { targetId: p.targetId });
     assert.equal((await msg({ type: 'status' })).session, null);
     const u = await go(site, 'http://blocktest.localhost:1/');
     assert.ok(!u.startsWith(base), 'still blocked after ending: ' + u);
@@ -262,9 +254,9 @@ try {
     await ev(p, "document.getElementById('startBtn').click()");
     await sleep(900);
     const pill = await ev(p, "document.getElementById('pill').textContent");
-    assert.equal(pill, 'Study mode on');
+    assert.equal(pill, 'On');
     await send('Target.closeTarget', { targetId: p.targetId });
-    await msg({ type: 'endSession', typed: PHRASE });
+    await msg({ type: 'endSession' });
   });
 
   ws.close();

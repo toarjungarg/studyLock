@@ -76,7 +76,6 @@ async function test(name, fn) {
     process.exitCode = 1;
   }
 }
-const PHRASE = "I am done studying, I know I'm about to play a game.";
 const dayKey = () => {
   const d = new Date(Date.now());
   const p = (n) => String(n).padStart(2, '0');
@@ -171,15 +170,8 @@ await test('nothing can be removed during a session', async () => {
   assert.match(r.error, /study mode is on/i);
 });
 
-await test('wrong sentence does not end study mode', async () => {
-  const r = await send({ type: 'endSession', typed: 'I am done studying' });
-  assert.equal(r.ok, false);
-  const s = await send({ type: 'status' });
-  assert.ok(s.session);
-});
-
-await test('right sentence (any capitals) ends study mode', async () => {
-  const r = await send({ type: 'endSession', typed: PHRASE.toUpperCase() });
+await test('turning study mode off is one step, with nothing to type', async () => {
+  const r = await send({ type: 'endSession' });
   assert.equal(r.ok, true);
   assert.equal(r.session, null);
   assert.equal(rules.length, 0);
@@ -228,7 +220,7 @@ await test('Chrome closed for hours: state catches up on the next status', async
 });
 
 await test('stopwatch session starts and never ends by itself', async () => {
-  await send({ type: 'endSession', typed: PHRASE });
+  await send({ type: 'endSession' });
   const r = await send({ type: 'startSession', mode: 'stopwatch' });
   assert.equal(r.ok, true);
   assert.equal(r.session.phaseEndsAt, null);
