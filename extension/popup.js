@@ -111,9 +111,7 @@ function render() {
 
   // Today's count, kept short so it fits the small popup.
   const today = (latest.history && latest.history[localDayKey(now)]) || emptyDay();
-  el('today').textContent =
-    'Today: ' + today.sessions + (today.sessions === 1 ? ' session' : ' sessions') +
-    ', studied ' + formatMinutes(today.studyMs);
+  el('today').textContent = 'Studied today: ' + formatMinutes(today.studyMs);
 
   // A countdown that just ran out: ask for the new state.
   if (session && session.phaseEndsAt !== null && session.phaseEndsAt - now <= 0) refresh();
