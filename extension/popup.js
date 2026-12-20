@@ -7,7 +7,10 @@ import {
   POMODORO_LONG_BREAK_MINUTES,
   POMODOROS_BEFORE_LONG_BREAK,
   describeSession,
+  emptyDay,
   formatClock,
+  formatMinutes,
+  localDayKey,
   parseMinutes,
 } from './logic.js';
 import { call } from './shared-ui.js';
@@ -105,6 +108,12 @@ function render() {
     el('endBreakBtn').hidden = !d.onBreak;
     el('endBreakBtn').textContent = d.mode === 'pomodoro' ? 'Skip break' : 'End break early';
   }
+
+  // Today's count, kept short so it fits the small popup.
+  const today = (latest.history && latest.history[localDayKey(now)]) || emptyDay();
+  el('today').textContent =
+    'Today: ' + today.sessions + (today.sessions === 1 ? ' session' : ' sessions') +
+    ', studied ' + formatMinutes(today.studyMs);
 
   // A countdown that just ran out: ask for the new state.
   if (session && session.phaseEndsAt !== null && session.phaseEndsAt - now <= 0) refresh();
