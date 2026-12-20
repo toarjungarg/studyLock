@@ -2,6 +2,24 @@
 
 A Chrome extension that blocks social media, streaming and game sites while you study. Start Study Mode, and those sites are replaced by a blurred page that says Study Mode is on, until the session ends.
 
+## How it looks
+
+Start a session from the popup: pick a mode, pick a length and press Start.
+
+![The popup with 25 minutes picked and Start pressed, then the timer counting down](images/start-session.gif)
+
+With Study Mode on, a blocked site is replaced by a blurred page that shows the time left.
+
+![Typing instagram.com in the address bar and landing on the blurred Study Mode page](images/blocked-page.gif)
+
+Take a break, end it early, or turn Study Mode off in one press.
+
+![The popup during a break, then back to studying, then turned off](images/breaks-and-off.gif)
+
+The Settings page has your own sites, an all-time total and a daily history. The numbers in this clip are example data.
+
+![The Settings page: adding a site, then scrolling to the all-time total and daily history](images/settings.gif)
+
 ## What it does
 
 - **Three ways to study.** A fixed length (25, 45, 60 or 90 minutes, or any number you type), a stopwatch that counts up until you stop it, or Pomodoro (25 minutes of study, a 5 minute break, and a 15 minute break after every fourth round).
@@ -11,7 +29,7 @@ A Chrome extension that blocks social media, streaming and game sites while you 
 - **A blurred blocked page.** A blocked site is stopped before it loads and replaced by a blurred page with the site name and the time left.
 - **Turn it off whenever you want.** The popup has a Turn off Study Mode button. There is nothing to type and nothing to wait for.
 - **Breaks.** A break button gives you a break of 5, 10, 15, 20 or 30 minutes (your choice in Settings, 15 by default). The study timer pauses during a break. You can end a break early.
-- **Daily history.** The Settings page shows, for each day, how many sessions you did, how long you studied, how many breaks you took and the real minutes those breaks lasted.
+- **Study time and history.** The popup shows how long you studied today. The Settings page shows an all-time total and, for each day, how many sessions you did, how long you studied, how many breaks you took and the real minutes those breaks lasted.
 
 ## Install it
 
@@ -53,6 +71,7 @@ The last one starts Chrome with a throwaway profile and uses only `localhost` ad
 
 ```
 extension/     the Chrome extension (load this folder)
+images/        the demo GIFs shown above
 tests/         the three test files
 LICENSE        MIT
 ```
