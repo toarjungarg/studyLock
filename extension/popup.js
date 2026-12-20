@@ -10,7 +10,7 @@ import {
   formatClock,
   parseMinutes,
 } from './logic.js';
-import { call, modeName } from './shared-ui.js';
+import { call } from './shared-ui.js';
 
 const REFRESH_SECONDS = 3; // how often to ask the extension for the real state
 const DEFAULT_PRESET_INDEX = 1; // which preset is selected at first (the 45 minute one)
@@ -19,6 +19,9 @@ const el = (id) => document.getElementById(id);
 let latest = null; // last answer from background.js
 let chosenMode = 'fixed';
 let chosenMinutes = FIXED_PRESET_MINUTES[DEFAULT_PRESET_INDEX];
+
+// Short names, so the three modes fit side by side in the small popup.
+const MODE_LABEL = { fixed: 'Timer', stopwatch: 'Stopwatch', pomodoro: 'Pomodoro' };
 
 // Shown as a tooltip when you hover a mode, so the popup itself stays clean.
 const MODE_HELP = {
@@ -50,7 +53,7 @@ function buildIdleControls() {
   for (const mode of ['fixed', 'stopwatch', 'pomodoro']) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = modeName(mode);
+    b.textContent = MODE_LABEL[mode];
     b.title = MODE_HELP[mode];
     b.className = mode === chosenMode ? 'selected' : '';
     b.addEventListener('click', () => {
