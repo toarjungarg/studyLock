@@ -56,6 +56,22 @@ function render() {
     built.appendChild(li);
   }
 
+  // all-time total: adds up every saved day (the history is never trimmed,
+  // only the table below is limited to HISTORY_DAYS_SHOWN days)
+  const all = Object.values(latest.history).reduce(
+    (sum, h) => ({
+      sessions: sum.sessions + h.sessions,
+      studyMs: sum.studyMs + h.studyMs,
+      breaks: sum.breaks + h.breaks,
+      breakMs: sum.breakMs + h.breakMs,
+    }),
+    { sessions: 0, studyMs: 0, breaks: 0, breakMs: 0 },
+  );
+  el('allTime').textContent =
+    'Studied ' + formatMinutes(all.studyMs) + ' across ' + all.sessions +
+    (all.sessions === 1 ? ' session' : ' sessions') + ', with ' + all.breaks +
+    (all.breaks === 1 ? ' break' : ' breaks') + ' (' + formatMinutes(all.breakMs) + ').';
+
   // daily history, newest day first
   const days = Object.keys(latest.history).sort().reverse().slice(0, HISTORY_DAYS_SHOWN);
   const body = el('historyBody');
